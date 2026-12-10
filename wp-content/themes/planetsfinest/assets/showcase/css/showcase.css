@@ -268,41 +268,56 @@ html.lenis, html.lenis body { height: auto; }
 	-webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
 }
 
-.xp-hero-ring-wrap {
-	position: absolute; left: 50%; top: 64%;
-	width: 0; height: 0;
-	perspective: 1400px; perspective-origin: 50% 30%;
-	z-index: 0;
+/* 3D Spatial Depth Constellation (replaces circular carousel) */
+.xp-constellation {
+	position: absolute; inset: 0; z-index: 1;
+	perspective: 1400px;
+	overflow: hidden;
+	pointer-events: none;
 }
-.xp-hero-ring {
-	--card-w: clamp(110px, 12vw, 200px);
-	--radius: calc(var(--card-w) * 2.1);
-	position: absolute; left: 0; top: 0;
+.xp-float-card {
+	position: absolute;
+	aspect-ratio: 4 / 5;
 	transform-style: preserve-3d;
-	transform: rotateX(-10deg) rotateY(0deg);
+	will-change: transform, opacity;
 }
-.xp-ring-card {
-	position: absolute; left: calc(var(--card-w) / -2); top: calc(var(--card-w) * -.625);
-	width: var(--card-w); aspect-ratio: 4/5; border-radius: 18px; overflow: hidden;
-	transform: rotateY(calc(360deg / var(--n) * var(--i))) translateZ(var(--radius));
-	box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08);
-	backface-visibility: hidden;
+.xp-float-card-inner {
+	position: relative; width: 100%; height: 100%;
+	border-radius: 20px; overflow: hidden;
 	background: #111;
+	box-shadow: 0 30px 65px -20px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .12);
+	animation: xp-float-bob 7s ease-in-out var(--bob-delay, 0s) infinite alternate;
+	will-change: transform;
 }
-.xp-ring-card img { width: 100%; height: 100%; object-fit: cover; }
-.xp-ring-card::after {
+@keyframes xp-float-bob {
+	from { transform: translate3d(0, -8px, 0); }
+	to   { transform: translate3d(0, 8px, 0); }
+}
+.xp-float-card-inner img { width: 100%; height: 100%; object-fit: cover; }
+.xp-float-card-inner::after {
 	content: ""; position: absolute; inset: 0;
-	background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, .65));
+	background: linear-gradient(180deg, rgba(255, 255, 255, .08) 0%, transparent 32%, rgba(0, 0, 0, .72) 100%);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+	border-radius: inherit;
 }
-.xp-ring-label {
-	position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1;
+.xp-float-label {
+	position: absolute; left: 12px; right: 12px; bottom: 11px; z-index: 1;
 	font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff;
 }
 
+/* Balanced left & right depth slots flanking the centered headline */
+.xp-float-card--1 { left: 4%;   top: 15%;    width: clamp(118px, 11vw, 185px); }
+.xp-float-card--2 { left: 14%;  top: 44%;    width: clamp(88px, 7.6vw, 128px); opacity: .76; }
+.xp-float-card--3 { left: 5.5%; bottom: 10%; width: clamp(128px, 12vw, 198px); }
+.xp-float-card--4 { left: 21%;  bottom: 7%;  width: clamp(82px, 7.2vw, 120px); opacity: .82; }
+.xp-float-card--5 { right: 4%;  top: 14%;    width: clamp(122px, 11.4vw, 190px); }
+.xp-float-card--6 { right: 14%; top: 43%;    width: clamp(88px, 7.6vw, 128px); opacity: .76; }
+.xp-float-card--7 { right: 5.5%; bottom: 10%; width: clamp(130px, 12vw, 200px); }
+.xp-float-card--8 { right: 21%; bottom: 7%;  width: clamp(82px, 7.2vw, 120px); opacity: .82; }
+
 .xp-hero-copy {
 	position: relative; z-index: 2; text-align: center;
-	padding: calc(var(--nav-h) + 2vh) 20px 0;
-	margin-bottom: 26vh;
+	padding: var(--nav-h) 20px 6vh;
 	display: flex; flex-direction: column; align-items: center;
 }
 .xp-hero-eyebrow {
@@ -700,10 +715,16 @@ html.xp-compact .xp-intro { right: 20px; }
 	.xp-nav-link { display: none; }
 	.xp-menu-btn-label { display: none; }
 	.xp-menu-btn { padding: 6px; }
-	.xp-hero-copy { margin-bottom: 30vh; }
-	.xp-hero-ring-wrap { top: 70%; }
-	.xp-hero-ring { --card-w: clamp(84px, 24vw, 130px); --radius: calc(var(--card-w) * 1.9); }
-	.xp-ring-label { display: none; }
+	.xp-hero-copy { padding: calc(var(--nav-h) + 4vh) 20px 8vh; }
+	.xp-float-card--2,
+	.xp-float-card--4,
+	.xp-float-card--6,
+	.xp-float-card--8 { display: none; }
+	.xp-float-card--1 { left: 3%;  top: 12%;    width: 96px; opacity: .48; }
+	.xp-float-card--3 { left: 3%;  bottom: 11%; width: 104px; opacity: .48; }
+	.xp-float-card--5 { right: 3%; top: 12%;    width: 96px; opacity: .48; }
+	.xp-float-card--7 { right: 3%; bottom: 11%; width: 104px; opacity: .48; }
+	.xp-float-label { display: none; }
 	.xp-crop-3 { display: none; }
 	.xp-crop-1 { left: 5%; top: 14%; }
 	.xp-crop-2 { right: 5%; bottom: 22%; }
@@ -730,7 +751,7 @@ html.xp-compact .xp-intro { right: 20px; }
    Reduced motion — no autoplay loops, no smooth-scroll, content always visible
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-	.xp-mesh, .xp-pulse, .xp-scroll-cue i::after, .xp-marquee-track { animation: none !important; }
+	.xp-mesh, .xp-pulse, .xp-scroll-cue i::after, .xp-marquee-track, .xp-float-card-inner { animation: none !important; }
 	.xp-menu, .xp-menu-list li { transition-duration: .01s !important; transition-delay: 0s !important; }
 	.xp-marquee-track { flex-wrap: wrap; width: auto; justify-content: center; }
 	.xp-marquee-track span[aria-hidden] { display: none; }

@@ -318,14 +318,13 @@
 	});
 
 	/* ======================================================================
-	   HERO ANIMATIONS (entrance + scroll-scrubbed 3D ring)
+	   HERO ANIMATIONS (entrance + scroll-scrubbed 3D spatial depth fly-through)
 	   ====================================================================== */
 	(function initHero() {
 		var hero = document.getElementById('xp-hero');
 		if (!hero) return;
 
-		var ring = hero.querySelector('.xp-hero-ring');
-		var ringWrap = hero.querySelector('.xp-hero-ring-wrap');
+		var floatCards = Array.prototype.slice.call(hero.querySelectorAll('.xp-float-card'));
 		var copy = hero.querySelector('.xp-hero-copy');
 		var cue = hero.querySelector('.xp-scroll-cue');
 		var eyebrow = hero.querySelector('.xp-hero-eyebrow');
@@ -335,6 +334,17 @@
 
 		Array.prototype.slice.call(hero.querySelectorAll('[data-split]')).forEach(function (line) {
 			chars = chars.concat(splitChars(line));
+		});
+
+		// Resting subtle 3D tilt per card
+		floatCards.forEach(function (card) {
+			var rot = parseFloat(card.getAttribute('data-rot') || '0');
+			var dx = parseFloat(card.getAttribute('data-dx') || '0');
+			gsap.set(card, {
+				rotateZ: rot,
+				rotateY: dx < 0 ? 14 : -14,
+				rotateX: 4
+			});
 		});
 
 		// Entrance choreography
@@ -351,17 +361,23 @@
 		}
 		if (lede) introTl.from(lede, { y: 20, opacity: 0, duration: 0.8 }, 0.52);
 		if (cta) introTl.from(cta, { y: 18, opacity: 0, duration: 0.75 }, 0.65);
-		if (ring) {
-			introTl.from(ring, {
-				rotateY: -55,
-				scale: 0.82,
-				opacity: 0,
-				duration: 1.35,
-				ease: 'power3.out'
-			}, 0.15);
+
+		if (floatCards.length) {
+			floatCards.forEach(function (card, idx) {
+				var dx = parseFloat(card.getAttribute('data-dx') || '0');
+				var dy = parseFloat(card.getAttribute('data-dy') || '0');
+				introTl.from(card, {
+					x: -dx * 90,
+					y: -dy * 60 + 40,
+					scale: 0.55,
+					opacity: 0,
+					duration: 1.25,
+					ease: 'power3.out'
+				}, 0.16 + idx * 0.055);
+			});
 		}
 
-		// Scroll-scrubbed 3D ring spin & depth exit
+		// Scroll-scrubbed 3D depth fly-through & radial parting
 		var heroScroll = gsap.timeline({
 			scrollTrigger: {
 				trigger: hero,
@@ -381,31 +397,47 @@
 			}
 		});
 
-		if (ring) {
-			heroScroll.to(ring, {
-				rotateY: 160,
-				rotateX: 10,
-				scale: 1.24,
-				y: -70,
+		floatCards.forEach(function (card) {
+			var dx = parseFloat(card.getAttribute('data-dx') || '0');
+			var dy = parseFloat(card.getAttribute('data-dy') || '0');
+			var depth = parseFloat(card.getAttribute('data-depth') || '1');
+			heroScroll.to(card, {
+				x: (dx * 24 * depth) + 'vw',
+				y: (dy * 18 * depth - 8) + 'vh',
+				scale: 1 + 0.42 * depth,
+				rotateY: dx < 0 ? 34 : -34,
+				rotateX: -12,
+				opacity: 0,
 				ease: 'none'
 			}, 0);
-		}
+		});
+
 		if (copy) {
-			heroScroll.to(copy, { y: -110, opacity: 0, scale: 0.94, ease: 'none' }, 0);
+			heroScroll.to(copy, { y: -90, opacity: 0, scale: 0.94, ease: 'none' }, 0);
 		}
 		if (cue) {
 			heroScroll.to(cue, { opacity: 0, y: 16, ease: 'none' }, 0);
 		}
 
-		// Subtle mouse 3D tilt on fine pointer devices
-		if (ringWrap && window.matchMedia('(pointer: fine)').matches) {
-			var qx = gsap.quickTo(ringWrap, 'x', { duration: 0.9, ease: 'power3.out' });
-			var qy = gsap.quickTo(ringWrap, 'y', { duration: 0.9, ease: 'power3.out' });
+		// Subtle multi-depth pointer parallax on desktop
+		if (floatCards.length && window.matchMedia('(pointer: fine)').matches) {
+			var movers = floatCards.map(function (card) {
+				var inner = card.querySelector('.xp-float-card-inner');
+				var depth = parseFloat(card.getAttribute('data-depth') || '1');
+				return inner ? {
+					depth: depth,
+					qx: gsap.quickTo(inner, 'x', { duration: 0.85, ease: 'power3.out' }),
+					qy: gsap.quickTo(inner, 'y', { duration: 0.85, ease: 'power3.out' })
+				} : null;
+			});
 			hero.addEventListener('pointermove', function (e) {
 				var rx = e.clientX / window.innerWidth - 0.5;
 				var ry = e.clientY / window.innerHeight - 0.5;
-				qx(rx * -28);
-				qy(ry * -18);
+				movers.forEach(function (m) {
+					if (!m) return;
+					m.qx(rx * -34 * m.depth);
+					m.qy(ry * -24 * m.depth);
+				});
 			}, { passive: true });
 		}
 	})();
@@ -473,6 +505,19 @@
 		var bleed = els.bleed;
 
 		switch (recipe.object) {
+			case 'emerge':
+				tl.fromTo(holder,
+					{ y: 150, scale: 0.72, opacity: 0 },
+					{ y: 0, scale: 1, opacity: 1, duration: 1.75, ease: 'power3.out' },
+					t0 + 0.35
+				);
+				tl.fromTo(obj,
+					{ rotateX: 28, rotateY: -24, rotateZ: 4 },
+					{ rotateX: 3, rotateY: -6, rotateZ: 0, duration: 1.75, ease: 'power3.out' },
+					t0 + 0.35
+				);
+				break;
+
 			case 'immersive':
 				if (bleed) {
 					tl.fromTo(bleed,

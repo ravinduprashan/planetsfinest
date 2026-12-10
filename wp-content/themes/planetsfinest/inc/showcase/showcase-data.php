@@ -64,7 +64,7 @@ function pf_showcase_scene_config() {
 			'stat'      => array( 'value' => 0, 'suffix' => 'g', 'label' => 'Added sugar. Ever.' ),
 			'features'  => array( 'Natural electrolytes & potassium', 'Hand-harvested at peak maturity', 'Bottled fresh at source' ),
 			'enter'     => 'rise',
-			'object'    => 'immersive',
+			'object'    => 'emerge',
 			'motion'    => 'push',
 			'exit'      => 'spinOut',
 			'particles' => 'bubbles',
