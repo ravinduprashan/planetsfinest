@@ -342,7 +342,7 @@
 		if (eyebrow) introTl.from(eyebrow, { y: 18, opacity: 0, duration: 0.7 }, 0.1);
 		if (chars.length) {
 			introTl.from(chars, {
-				yPercent: 115,
+				yPercent: 130,
 				rotateX: -40,
 				opacity: 0,
 				duration: 0.95,
