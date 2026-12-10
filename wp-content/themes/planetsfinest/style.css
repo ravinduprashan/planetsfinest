@@ -1,0 +1,2107 @@
+/*
+Theme Name: Planet's Finest
+Theme URI: https://planetsfinest.com/
+Author: Planet's Finest Team
+Author URI: https://planetsfinest.com/
+Description: Custom WordPress + WooCommerce + ACF theme inspired by Planet's Pick, crafted for Planet's Finest ("Naturally, Better") with an interactive 3D animated product hero showcase and full ACF integration.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+Text Domain: planetsfinest
+Tags: woocommerce, custom-menu, featured-images, full-width-template, e-commerce
+*/
+
+:root {
+  --pf-navy: #223B86;
+  --pf-navy-dark: #172961;
+  --pf-green: #86BC25;
+  --pf-green-hover: #74A32F;
+  --pf-forest: #0B4612;
+  --pf-earth: #A2592C;
+  --pf-olive: #5F6E1E;
+  --pf-bg: #FFFFFF;
+  --pf-topbar: #FAFAFA;
+  --pf-light: #F7F7F7;
+  --pf-ice: #F4F8FB;
+  --pf-border: #F0F0F0;
+  --pf-text: #777777;
+  --pf-heading: #333333;
+  --pf-section-title: #444444;
+  --pf-whatsapp: #2DB742;
+  --font-body: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-condensed: 'Roboto Condensed', Arial, sans-serif;
+  --font-title: 'Signika', Arial, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--pf-text);
+  background-color: var(--pf-bg);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pf-container {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+/* ==========================================================================
+   1. HEADER & 3-ROW NAVIGATION (Matching planetspick.com)
+   ========================================================================== */
+
+.pf-header {
+  position: relative;
+  z-index: 1000;
+  background: #FFFFFF;
+}
+
+/* Row 1: Top Utility Bar */
+.pf-topbar {
+  background-color: var(--pf-topbar);
+  border-top: 1px solid var(--pf-border);
+  border-bottom: 1px solid var(--pf-border);
+  padding: 7px 60px;
+  font-size: 12.5px;
+  color: #666;
+}
+
+.pf-topbar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pf-topbar-tagline {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-weight: 500;
+  color: #555;
+}
+
+.pf-topbar-tagline span.pf-dot {
+  color: var(--pf-green);
+  font-weight: 700;
+}
+
+.pf-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pf-social-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pf-social-icon:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.pf-social-fb { background-color: #3b5998; }
+.pf-social-pin { background-color: #bd081c; }
+.pf-social-in { background-color: #0077b5; }
+.pf-social-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.pf-social-yt { background-color: #cd201f; }
+.pf-social-tw { background-color: #1da1f2; }
+
+/* Row 2: Main Sticky Navigation Bar with Overhanging Logo Card */
+.pf-navbar-wrapper {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--pf-border);
+  padding: 0 60px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  transition: box-shadow 0.3s ease;
+}
+
+.pf-navbar-wrapper.is-scrolled {
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.07);
+}
+
+.pf-navbar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  position: relative;
+}
+
+.pf-logo-col {
+  width: 16%;
+  position: relative;
+  z-index: 1005;
+}
+
+.pf-logo-card {
+  position: absolute;
+  top: -38px;
+  left: 0;
+  background: #FFFFFF;
+  padding: 12px 18px 16px;
+  border-radius: 0 0 22px 22px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(134, 188, 37, 0.18);
+  border-top: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 175px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pf-logo-card:hover {
+  transform: translateY(2px);
+  box-shadow: 0 16px 34px rgba(34, 59, 134, 0.16);
+}
+
+.pf-logo-card img {
+  width: 132px;
+  height: auto;
+  object-fit: contain;
+}
+
+.pf-nav-col {
+  width: 68%;
+  display: flex;
+  justify-content: center;
+}
+
+.pf-nav-menu,
+.pf-nav-col ul.menu {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.pf-nav-menu > li,
+.pf-nav-col ul.menu > li {
+  position: relative;
+}
+
+.pf-nav-menu > li > a,
+.pf-nav-col ul.menu > li > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-condensed);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #54595F;
+  padding: 24px 4px;
+  position: relative;
+}
+
+.pf-nav-menu > li > a::after,
+.pf-nav-col ul.menu > li > a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--pf-navy);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.pf-nav-menu > li.current-menu-item > a,
+.pf-nav-menu > li.current_page_item > a,
+.pf-nav-menu > li > a.active,
+.pf-nav-menu > li:hover > a,
+.pf-nav-col ul.menu > li.current-menu-item > a,
+.pf-nav-col ul.menu > li:hover > a {
+  color: #000000;
+}
+
+.pf-nav-menu > li.current-menu-item > a::after,
+.pf-nav-menu > li.current_page_item > a::after,
+.pf-nav-menu > li > a.active::after,
+.pf-nav-menu > li:hover > a::after,
+.pf-nav-col ul.menu > li.current-menu-item > a::after,
+.pf-nav-col ul.menu > li:hover > a::after {
+  transform: scaleX(1);
+}
+
+.pf-nav-caret {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+/* Submenu dropdown */
+.pf-nav-menu > li > ul.sub-menu,
+.pf-nav-col ul.menu > li > ul.sub-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 230px;
+  background: #FFFFFF;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+  border-top: 3px solid var(--pf-green);
+  border-radius: 0 0 8px 8px;
+  list-style: none;
+  padding: 10px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+  z-index: 1010;
+}
+
+.pf-nav-menu > li:hover > ul.sub-menu,
+.pf-nav-col ul.menu > li:hover > ul.sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.pf-nav-menu > li > ul.sub-menu li a,
+.pf-nav-col ul.menu > li > ul.sub-menu li a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 13.5px;
+  color: #444;
+  font-weight: 500;
+}
+
+.pf-nav-menu > li > ul.sub-menu li a:hover,
+.pf-nav-col ul.menu > li > ul.sub-menu li a:hover {
+  background: var(--pf-ice);
+  color: var(--pf-navy);
+  padding-left: 25px;
+}
+
+.pf-header-right-col {
+  width: 16%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+}
+
+.pf-header-inquiry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--pf-green);
+  color: #fff;
+  font-family: var(--font-condensed);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 9px 16px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(134, 188, 37, 0.25);
+}
+
+.pf-header-inquiry-btn:hover {
+  background: var(--pf-navy);
+  color: #fff;
+}
+
+/* Row 3: Search Bar Row (matching planetspick.com) */
+.pf-searchbar-row {
+  background: #FFFFFF;
+  padding: 18px 60px 22px;
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.pf-searchbar-container {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.pf-search-form {
+  display: flex;
+  align-items: stretch;
+  border: 2px solid var(--pf-green);
+  background: #FFFFFF;
+  height: 46px;
+  width: 100%;
+  box-shadow: 0 3px 12px rgba(134, 188, 37, 0.08);
+}
+
+.pf-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0 18px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: #333;
+}
+
+.pf-search-input::placeholder {
+  color: #888;
+}
+
+.pf-search-category-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--pf-green);
+}
+
+.pf-search-category-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--pf-green);
+  color: #FFFFFF;
+  border: none;
+  outline: none;
+  padding: 0 34px 0 16px;
+  height: 100%;
+  font-family: var(--font-condensed);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pf-search-category-select option {
+  background: #FFFFFF;
+  color: #333333;
+  font-family: var(--font-body);
+  text-transform: none;
+  font-weight: 400;
+  padding: 8px;
+}
+
+.pf-search-category-wrap::after {
+  content: '▾';
+  position: absolute;
+  right: 12px;
+  color: #FFFFFF;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.pf-search-submit {
+  width: 50px;
+  background: var(--pf-navy);
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease;
+}
+
+.pf-search-submit:hover {
+  background: var(--pf-navy-dark);
+}
+
+/* ==========================================================================
+   2. HERO AREA WITH 3D ANIMATED PRODUCT ILLUSTRATIONS (ACF Powered)
+   ========================================================================== */
+
+.pf-hero-3d {
+  position: relative;
+  min-height: 610px;
+  background: radial-gradient(circle at 72% 45%, #1d4d2b 0%, #0f2c48 48%, #0c1b33 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 65px 0 85px;
+  color: #FFFFFF;
+}
+
+/* Animated 3D ambient backdrop orbs & geometric light rays */
+.pf-hero-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.pf-ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: 0.45;
+  animation: pfFloatOrb 12s ease-in-out infinite alternate;
+}
+
+.pf-ambient-orb-1 {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, #86BC25 0%, transparent 70%);
+  top: -80px;
+  right: 12%;
+}
+
+.pf-ambient-orb-2 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, #223B86 0%, transparent 70%);
+  bottom: -120px;
+  left: 5%;
+  animation-delay: -5s;
+}
+
+.pf-ambient-orb-3 {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, #A2592C 0%, transparent 70%);
+  top: 35%;
+  right: 32%;
+  opacity: 0.3;
+  animation-delay: -3s;
+}
+
+/* 3D Perspective Floor Grid */
+.pf-hero-3d-floor {
+  position: absolute;
+  bottom: -140px;
+  left: -10%;
+  width: 120%;
+  height: 320px;
+  background-image:
+    linear-gradient(rgba(134, 188, 37, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(134, 188, 37, 0.16) 1px, transparent 1px);
+  background-size: 55px 55px;
+  transform: perspective(700px) rotateX(68deg);
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 10%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 10%, transparent 72%);
+  animation: pfGridMove 16s linear infinite;
+}
+
+@keyframes pfGridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 55px; }
+}
+
+@keyframes pfFloatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(35px, -25px) scale(1.12); }
+}
+
+/* Floating 3D background product miniature illustrations across the hero */
+.pf-hero-bg-floaters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  perspective: 1200px;
+}
+
+.pf-bg-floater {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0.22;
+  transform-style: preserve-3d;
+  animation: pfFloater3D 14s ease-in-out infinite alternate;
+}
+
+.pf-bg-floater img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pf-bg-floater-1 { top: 10%; left: 4%; animation-duration: 13s; transform: rotateY(22deg) rotateX(10deg); }
+.pf-bg-floater-2 { bottom: 14%; left: 42%; animation-duration: 16s; animation-delay: -4s; width: 78px; height: 78px; }
+.pf-bg-floater-3 { top: 12%; right: 4%; animation-duration: 15s; animation-delay: -7s; width: 96px; height: 96px; }
+.pf-bg-floater-4 { bottom: 10%; right: 6%; animation-duration: 17s; animation-delay: -2s; width: 84px; height: 84px; }
+
+@keyframes pfFloater3D {
+  0% {
+    transform: translate3d(0, 0, -40px) rotateX(12deg) rotateY(-18deg) rotateZ(-4deg);
+  }
+  50% {
+    transform: translate3d(12px, -22px, 30px) rotateX(-10deg) rotateY(20deg) rotateZ(5deg);
+  }
+  100% {
+    transform: translate3d(-10px, 14px, -20px) rotateX(15deg) rotateY(-12deg) rotateZ(-3deg);
+  }
+}
+
+.pf-hero-container {
+  position: relative;
+  z-index: 5;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 40px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.02fr 1.18fr;
+  gap: 45px;
+  align-items: center;
+}
+
+/* Left Column: ACF Welcome Message, Title, Description, Button */
+.pf-hero-content {
+  position: relative;
+  z-index: 6;
+}
+
+.pf-hero-welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(134, 188, 37, 0.18);
+  border: 1px solid rgba(134, 188, 37, 0.55);
+  color: #b7ef54;
+  font-family: var(--font-condensed);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.pf-hero-welcome-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pf-green);
+  box-shadow: 0 0 10px var(--pf-green);
+}
+
+.pf-hero-title {
+  font-family: var(--font-condensed);
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #FFFFFF;
+  margin-bottom: 20px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.pf-hero-title span.pf-highlight {
+  color: #9be12c;
+}
+
+.pf-hero-description {
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 30px;
+  max-width: 560px;
+}
+
+.pf-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.pf-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--pf-navy);
+  color: #FFFFFF;
+  font-family: var(--font-condensed);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 15px 32px;
+  border-radius: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+  transition: all 0.28s ease;
+}
+
+.pf-btn-primary:hover {
+  background-color: var(--pf-green);
+  border-color: var(--pf-green);
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(134, 188, 37, 0.4);
+}
+
+.pf-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-family: var(--font-condensed);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 15px 26px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.pf-btn-secondary:hover {
+  background: #FFFFFF;
+  color: var(--pf-navy);
+  transform: translateY(-3px);
+}
+
+.pf-hero-trust-badges {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.pf-hero-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-hero-trust-item strong {
+  color: #9be12c;
+  font-size: 15px;
+}
+
+/* Right Column: 3D Orbital Product Illustration Showcase Stage */
+.pf-hero-3d-stage-wrap {
+  position: relative;
+  height: 490px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px;
+}
+
+.pf-hero-3d-scene {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease-out;
+}
+
+/* Glowing 3D Pedestal Ring under the active 3D product */
+.pf-3d-pedestal {
+  position: absolute;
+  bottom: 8px;
+  width: 310px;
+  height: 85px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(134, 188, 37, 0.45) 0%, rgba(34, 59, 134, 0.25) 55%, transparent 75%);
+  border: 2px solid rgba(155, 225, 44, 0.45);
+  transform: rotateX(72deg) translateZ(-30px);
+  box-shadow: 0 0 45px rgba(134, 188, 37, 0.45), inset 0 0 25px rgba(134, 188, 37, 0.35);
+  animation: pfPedestalPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes pfPedestalPulse {
+  0% { transform: rotateX(72deg) translateZ(-30px) scale(0.95); opacity: 0.75; }
+  100% { transform: rotateX(72deg) translateZ(-30px) scale(1.06); opacity: 1; }
+}
+
+/* 3D Carousel Cards */
+.pf-3d-card {
+  position: absolute;
+  width: 280px;
+  height: 350px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 25px 55px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.75s ease, box-shadow 0.5s ease;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.pf-3d-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(155, 225, 44, 0.65), rgba(255, 255, 255, 0.05), rgba(34, 59, 134, 0.7));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.pf-3d-card.is-active::before {
+  opacity: 1;
+}
+
+.pf-3d-card.is-active {
+  box-shadow:
+    0 32px 70px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(134, 188, 37, 0.35);
+}
+
+.pf-3d-card-img-box {
+  position: relative;
+  width: 100%;
+  height: 255px;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  transform: translateZ(28px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+}
+
+.pf-3d-card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.pf-3d-card.is-active:hover .pf-3d-card-img-box img {
+  transform: scale(1.07);
+}
+
+/* 3D Floating badge on top-right of each 3D card */
+.pf-3d-card-badge {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  background: linear-gradient(135deg, var(--pf-green), #5c9112);
+  color: #FFFFFF;
+  font-family: var(--font-condensed);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 6px 13px;
+  border-radius: 30px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+  transform: translateZ(50px);
+}
+
+.pf-3d-card-info {
+  padding: 14px 18px;
+  background: rgba(13, 27, 50, 0.82);
+  border-radius: 0 0 20px 20px;
+  text-align: center;
+  transform: translateZ(36px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pf-3d-card-cat {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #9be12c;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.pf-3d-card-title {
+  font-family: var(--font-title);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+/* 3D Stage Controls & Pagination Dots (matching planetspick.com hero dots) */
+.pf-3d-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  z-index: 10;
+}
+
+.pf-3d-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.25s ease;
+}
+
+.pf-3d-nav-btn:hover {
+  background: var(--pf-green);
+  border-color: var(--pf-green);
+  transform: scale(1.08);
+}
+
+.pf-3d-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-3d-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pf-3d-dot.is-active {
+  background: var(--pf-green);
+  transform: scale(1.22);
+  box-shadow: 0 0 10px var(--pf-green);
+}
+
+/* ==========================================================================
+   3. ABOUT / INTRO SPLIT SECTION (Matching planetspick.com)
+   ========================================================================== */
+
+.pf-about-section {
+  padding: 75px 0 65px;
+  background: #FFFFFF;
+}
+
+.pf-about-grid {
+  display: grid;
+  grid-template-columns: 43% 53%;
+  gap: 4%;
+  align-items: center;
+}
+
+.pf-about-images {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-about-img-main {
+  width: 82%;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+  margin-left: auto;
+  transition: transform 0.5s ease;
+}
+
+.pf-about-img-main:hover {
+  transform: translateY(-6px);
+}
+
+.pf-about-img-secondary {
+  position: absolute;
+  bottom: -15px;
+  left: 0;
+  width: 54%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 6px solid #FFFFFF;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+  animation: pfVerticalFloat 6s ease-in-out infinite alternate;
+}
+
+@keyframes pfVerticalFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-14px); }
+}
+
+.pf-about-badge {
+  position: absolute;
+  top: 15px;
+  left: 10px;
+  background: var(--pf-navy);
+  color: #FFFFFF;
+  padding: 14px 18px;
+  border-radius: 12px;
+  box-shadow: 0 12px 25px rgba(34, 59, 134, 0.25);
+  text-align: center;
+  font-family: var(--font-condensed);
+}
+
+.pf-about-badge strong {
+  display: block;
+  font-size: 24px;
+  color: var(--pf-green);
+  line-height: 1;
+}
+
+.pf-about-badge span {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.pf-about-copy {
+  text-align: center;
+  padding: 0 15px;
+}
+
+.pf-about-copy h2 {
+  font-family: var(--font-condensed);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--pf-navy);
+  margin-bottom: 22px;
+}
+
+.pf-about-copy p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--pf-text);
+  margin-bottom: 18px;
+  text-align: justify;
+}
+
+/* ==========================================================================
+   4. PRODUCT SHOWCASE & CATEGORY TABS (PLANET'S FINEST PRODUCTS)
+   ========================================================================== */
+
+.pf-products-section {
+  padding: 40px 0 75px;
+  background: #FFFFFF;
+}
+
+.pf-section-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.pf-section-title {
+  font-family: var(--font-condensed);
+  font-size: 40px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pf-section-title);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.pf-section-title.is-navy {
+  color: var(--pf-navy);
+}
+
+.pf-section-subtitle {
+  font-size: 15px;
+  color: var(--pf-text);
+}
+
+.pf-section-subtitle a:hover {
+  color: var(--pf-green);
+}
+
+/* Category Tabs matching planetspick.com */
+.pf-category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 26px;
+  margin-bottom: 38px;
+  border-bottom: 1px solid var(--pf-border);
+  padding-bottom: 10px;
+}
+
+.pf-tab-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-condensed);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #666666;
+  padding: 8px 4px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.pf-tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--pf-green);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.pf-tab-btn:hover,
+.pf-tab-btn.is-active {
+  color: #111111;
+}
+
+.pf-tab-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+/* 4-Column Product Grid matching planetspick.com */
+.pf-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.pf-product-card {
+  background: #FFFFFF;
+  border-radius: 10px;
+  border: 1px solid #F2F2F2;
+  overflow: hidden;
+  transition: all 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.pf-product-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.1);
+  border-color: rgba(134, 188, 37, 0.35);
+}
+
+.pf-product-thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #FAFAFA;
+}
+
+.pf-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.pf-product-card:hover .pf-product-thumb img {
+  transform: scale(1.07);
+}
+
+.pf-product-cat-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(34, 59, 134, 0.88);
+  color: #FFFFFF;
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.pf-product-body {
+  padding: 18px 16px 20px;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pf-product-title {
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--pf-heading);
+  margin-bottom: 8px;
+}
+
+.pf-product-title a:hover {
+  color: var(--pf-navy);
+}
+
+.pf-product-excerpt {
+  font-size: 13.5px;
+  color: var(--pf-text);
+  line-height: 1.55;
+  margin-bottom: 14px;
+  opacity: 0.88;
+}
+
+.pf-product-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-condensed);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--pf-navy);
+  padding-top: 8px;
+  border-top: 1px solid #F4F4F4;
+}
+
+.pf-product-link:hover {
+  color: var(--pf-green);
+}
+
+/* ==========================================================================
+   5. ORGANIC FOOD RECIPES SECTION (Matching planetspick.com)
+   ========================================================================== */
+
+.pf-recipes-section {
+  padding: 40px 0 75px;
+  background: #FFFFFF;
+}
+
+.pf-recipes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.pf-recipe-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 33px;
+  color: var(--pf-olive);
+  margin-bottom: 6px;
+}
+
+.pf-recipe-title {
+  font-family: var(--font-condensed);
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--pf-navy);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.pf-recipe-desc {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--pf-text);
+  text-align: justify;
+  margin-bottom: 28px;
+}
+
+/* 3 Ice-Blue Stat Cards (#F4F8FB) matching planetspick.com */
+.pf-recipe-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.pf-recipe-stat-card {
+  background: var(--pf-ice);
+  border-radius: 8px;
+  padding: 20px 14px;
+  text-align: center;
+  border: 1px solid rgba(34, 59, 134, 0.06);
+  transition: transform 0.25s ease;
+}
+
+.pf-recipe-stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.pf-recipe-stat-val {
+  font-family: var(--font-condensed);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--pf-navy);
+  margin-bottom: 4px;
+}
+
+.pf-recipe-stat-label {
+  font-size: 13px;
+  color: var(--pf-text);
+  font-weight: 600;
+}
+
+.pf-recipe-image-box {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.14);
+  position: relative;
+}
+
+.pf-recipe-image-box img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   6. MOST VIEWED PRODUCT SPOTLIGHT (Matching planetspick.com)
+   ========================================================================== */
+
+.pf-spotlight-section {
+  padding: 35px 0 80px;
+  background: #FFFFFF;
+}
+
+.pf-spotlight-grid {
+  display: grid;
+  grid-template-columns: 46% 50%;
+  gap: 4%;
+  align-items: center;
+  margin-top: 35px;
+}
+
+.pf-spotlight-image-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.pf-spotlight-image-wrap img {
+  width: 86%;
+  border-radius: 14px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.13);
+}
+
+.pf-spotlight-info h3 {
+  font-family: var(--font-condensed);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--pf-navy);
+  margin-bottom: 16px;
+}
+
+.pf-spotlight-info p {
+  font-size: 15px;
+  line-height: 1.78;
+  color: var(--pf-text);
+  margin-bottom: 24px;
+}
+
+/* 2x2 Spec Grid with thin horizontal dividers matching planetspick.com */
+.pf-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 30px;
+  border-top: 1px solid #EAEAEA;
+  border-bottom: 1px solid #EAEAEA;
+  padding: 22px 0;
+  margin-bottom: 28px;
+}
+
+.pf-spec-item {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #F4F4F4;
+}
+
+.pf-spec-item:nth-last-child(-n+2) {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pf-spec-label {
+  font-family: var(--font-condensed);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #333333;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+
+.pf-spec-value {
+  font-size: 14.5px;
+  color: var(--pf-text);
+}
+
+.pf-spotlight-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pf-btn-pill-gray {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pf-light);
+  color: #333333;
+  font-family: var(--font-condensed);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 13px 30px;
+  border-radius: 35px;
+  border: 1px solid #E5E5E5;
+}
+
+.pf-btn-pill-gray:hover {
+  background: #EFEFEF;
+  color: #000000;
+}
+
+.pf-btn-pill-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pf-navy);
+  color: #FFFFFF;
+  font-family: var(--font-condensed);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 13px 32px;
+  border-radius: 35px;
+}
+
+.pf-btn-pill-navy:hover {
+  background: var(--pf-green);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   7. TESTIMONIALS CAROUSEL (WHAT THEY SAY ABOUT US)
+   ========================================================================== */
+
+.pf-testimonials-section {
+  padding: 65px 0;
+  background: #FAFAFA;
+  border-top: 1px solid var(--pf-border);
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.pf-title-underline {
+  width: 60px;
+  height: 3px;
+  background: var(--pf-navy);
+  margin: 12px auto 0;
+}
+
+.pf-testimonial-slider {
+  max-width: 820px;
+  margin: 35px auto 0;
+  text-align: center;
+  position: relative;
+}
+
+.pf-testimonial-slide {
+  display: none;
+  animation: pfFadeIn 0.45s ease;
+}
+
+.pf-testimonial-slide.is-active {
+  display: block;
+}
+
+@keyframes pfFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pf-testimonial-quote-icon {
+  font-family: var(--font-serif);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--pf-green);
+  margin-bottom: 10px;
+}
+
+.pf-testimonial-text {
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.8;
+  color: #555555;
+  margin-bottom: 22px;
+}
+
+.pf-testimonial-author {
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--pf-navy);
+}
+
+.pf-testimonial-role {
+  font-size: 13px;
+  color: #888888;
+}
+
+.pf-testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.pf-testimonial-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #CCCCCC;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pf-testimonial-dot.is-active {
+  background: var(--pf-navy);
+  transform: scale(1.2);
+}
+
+/* ==========================================================================
+   8. MOST POPULAR JOURNAL & RECIPE POSTS (Matching planetspick.com)
+   ========================================================================== */
+
+.pf-journals-section {
+  padding: 75px 0 65px;
+  background: #FFFFFF;
+}
+
+.pf-journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 38px;
+}
+
+.pf-journal-card {
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid #F0F0F0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-journal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
+}
+
+.pf-journal-thumb {
+  position: relative;
+  height: 235px;
+  overflow: hidden;
+}
+
+.pf-journal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.pf-journal-card:hover .pf-journal-thumb img {
+  transform: scale(1.06);
+}
+
+.pf-journal-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(51, 51, 51, 0.88);
+  color: #FFFFFF;
+  font-family: var(--font-condensed);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 5px 12px;
+  border-radius: 30px;
+}
+
+.pf-journal-body {
+  padding: 24px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pf-journal-title {
+  font-family: var(--font-title);
+  font-size: 19px;
+  font-weight: 600;
+  color: #333333;
+  line-height: 1.38;
+  margin-bottom: 12px;
+}
+
+.pf-journal-title a:hover {
+  color: var(--pf-navy);
+}
+
+.pf-journal-excerpt {
+  font-size: 14px;
+  color: var(--pf-text);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.pf-journal-readmore {
+  font-family: var(--font-condensed);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pf-green);
+  letter-spacing: 0.6px;
+}
+
+.pf-journal-readmore:hover {
+  color: var(--pf-navy);
+}
+
+/* ==========================================================================
+   9. OUR CERTIFICATIONS SECTION (Matching planetspick.com)
+   ========================================================================== */
+
+.pf-certifications-section {
+  padding: 40px 0 75px;
+  background: #FFFFFF;
+}
+
+.pf-cert-grid {
+  max-width: 1060px;
+  margin: 34px auto 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.pf-cert-card {
+  background: #FFFFFF;
+  border: 1px solid #EAEAEA;
+  border-radius: 10px;
+  padding: 18px 14px;
+  text-align: center;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+}
+
+.pf-cert-card:hover {
+  border-color: var(--pf-green);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(134, 188, 37, 0.14);
+}
+
+.pf-cert-seal {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 14px;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, var(--pf-navy), #15275c);
+  border: 3px solid var(--pf-green);
+}
+
+.pf-cert-card:nth-child(even) .pf-cert-seal {
+  background: linear-gradient(135deg, var(--pf-forest), var(--pf-green));
+  border-color: var(--pf-navy);
+}
+
+.pf-cert-name {
+  font-family: var(--font-condensed);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #333333;
+  text-transform: uppercase;
+}
+
+.pf-cert-sub {
+  font-size: 11px;
+  color: #888888;
+}
+
+/* ==========================================================================
+   10. FOOTER & FLOATING CONTROLS (Matching planetspick.com)
+   ========================================================================== */
+
+.pf-footer {
+  background: #FFFFFF;
+  border-top: 1px solid var(--pf-border);
+}
+
+/* Row 1: Value-Prop Bar (#F7F7F7) */
+.pf-footer-valuebar {
+  background: var(--pf-light);
+  border-bottom: 1px solid rgba(129, 129, 129, 0.2);
+  padding: 22px 0;
+}
+
+.pf-valuebar-grid {
+  max-width: 1063px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.pf-valuebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-condensed);
+  font-size: 15px;
+  font-weight: 700;
+  color: #333333;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.pf-valuebar-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--pf-green);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+/* Row 2: Newsletter & Q&A Split */
+.pf-footer-split {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 55px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.pf-footer-newsletter {
+  padding-right: 45px;
+  border-right: 1px solid rgba(129, 129, 129, 0.2);
+  text-align: center;
+}
+
+.pf-footer-qa {
+  padding-left: 45px;
+  text-align: center;
+}
+
+.pf-split-eyebrow {
+  font-family: var(--font-condensed);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #888888;
+  margin-bottom: 6px;
+}
+
+.pf-split-heading {
+  font-family: var(--font-condensed);
+  font-size: 28px;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 20px;
+}
+
+.pf-newsletter-form {
+  display: flex;
+  max-width: 440px;
+  margin: 0 auto;
+  height: 44px;
+}
+
+.pf-newsletter-icon {
+  width: 44px;
+  background: var(--pf-green);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.pf-newsletter-input {
+  flex: 1;
+  border: 1px solid #DDDDDD;
+  border-left: none;
+  border-right: none;
+  padding: 0 14px;
+  font-size: 14px;
+  outline: none;
+}
+
+.pf-newsletter-btn {
+  background: var(--pf-green);
+  color: #FFFFFF;
+  border: none;
+  padding: 0 20px;
+  font-family: var(--font-condensed);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.pf-newsletter-btn:hover {
+  background: var(--pf-green-hover);
+}
+
+.pf-qa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--pf-green);
+  border: 2px solid var(--pf-green);
+  font-family: var(--font-condensed);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 11px 28px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pf-qa-btn:hover {
+  background: var(--pf-green);
+  color: #FFFFFF;
+}
+
+/* Row 3: Info & Links Row (#F7F7F7) */
+.pf-footer-main {
+  background: var(--pf-light);
+  padding: 45px 0;
+  border-top: 1px solid rgba(129, 129, 129, 0.16);
+}
+
+.pf-footer-cols {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 40px;
+}
+
+.pf-footer-col h4 {
+  font-family: var(--font-condensed);
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #333333;
+  margin-bottom: 18px;
+  letter-spacing: 0.6px;
+}
+
+.pf-footer-contact-list {
+  list-style: none;
+  font-size: 14px;
+  color: #666666;
+  margin-bottom: 18px;
+}
+
+.pf-footer-contact-list li {
+  margin-bottom: 9px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pf-footer-links {
+  list-style: none;
+}
+
+.pf-footer-links li {
+  margin-bottom: 9px;
+}
+
+.pf-footer-links li a {
+  font-size: 14px;
+  color: #666666;
+}
+
+.pf-footer-links li a:hover {
+  color: var(--pf-green);
+  padding-left: 4px;
+}
+
+/* Row 4: Copyright Bar */
+.pf-footer-bottom {
+  background: #FFFFFF;
+  padding: 16px 30px;
+  border-top: 1px solid var(--pf-border);
+  font-size: 12.5px;
+  color: #777777;
+}
+
+.pf-footer-bottom-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Floating Controls (WhatsApp right, Scroll-to-Top left) */
+.pf-floating-whatsapp {
+  position: fixed;
+  right: 28px;
+  bottom: 90px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--pf-whatsapp);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(45, 183, 66, 0.4);
+  z-index: 990;
+  transition: transform 0.25s ease;
+}
+
+.pf-floating-whatsapp:hover {
+  transform: scale(1.1);
+}
+
+.pf-scroll-top {
+  position: fixed;
+  left: 28px;
+  bottom: 28px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #333333;
+  border: 1px solid #E0E0E0;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 990;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+}
+
+.pf-scroll-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pf-scroll-top:hover {
+  background: var(--pf-navy);
+  color: #FFFFFF;
+  border-color: var(--pf-navy);
+}
+
+/* Q&A Popup Modal */
+.pf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+}
+
+.pf-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pf-modal-box {
+  background: #FFFFFF;
+  width: 92%;
+  max-width: 520px;
+  border-radius: 14px;
+  padding: 34px 30px;
+  position: relative;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+}
+
+.pf-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #888;
+  cursor: pointer;
+}
+
+.pf-modal-form input,
+.pf-modal-form textarea {
+  width: 100%;
+  border: 1px solid #DDDDDD;
+  border-radius: 6px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+/* Inner pages & WooCommerce single product layout */
+.pf-page-banner {
+  background: linear-gradient(135deg, #0f2c48 0%, #1d4d2b 100%);
+  color: #FFFFFF;
+  padding: 65px 0;
+  text-align: center;
+}
+
+.pf-page-banner h1 {
+  font-family: var(--font-condensed);
+  font-size: 44px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.pf-page-content {
+  padding: 60px 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .pf-hero-container,
+  .pf-about-grid,
+  .pf-recipes-grid,
+  .pf-spotlight-grid {
+    grid-template-columns: 1fr;
+  }
+  .pf-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pf-journal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pf-cert-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pf-logo-card {
+    position: static;
+    width: 130px;
+    border-radius: 12px;
+    padding: 8px;
+  }
+  .pf-topbar,
+  .pf-navbar-wrapper,
+  .pf-searchbar-row {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .pf-product-grid,
+  .pf-journal-grid,
+  .pf-footer-cols,
+  .pf-footer-split,
+  .pf-valuebar-grid {
+    grid-template-columns: 1fr;
+  }
+  .pf-hero-title {
+    font-size: 36px;
+  }
+  .pf-nav-menu {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .pf-footer-newsletter {
+    border-right: none;
+    padding-right: 0;
+    margin-bottom: 30px;
+  }
+  .pf-footer-qa {
+    padding-left: 0;
+  }
+}
