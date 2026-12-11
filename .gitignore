@@ -1,0 +1,43 @@
+# WordPress configuration and environment secrets
+wp-config.php
+/.env
+/.env.*
+!/.env.example
+
+# User-generated content and runtime data
+/wp-content/uploads/*
+!/wp-content/uploads/index.php
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/backup*/
+/wp-content/ai1wm-backups/
+/wp-content/wflogs/
+/wp-content/debug.log
+
+# Dependencies and build artifacts
+/node_modules/
+/vendor/
+/wp-content/themes/*/node_modules/
+/wp-content/themes/*/vendor/
+/wp-content/themes/*/dist/
+/wp-content/themes/*/build/
+
+# Logs, temporary files, and backups
+*.log
+*.tmp
+*.bak
+*.swp
+*.sql
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Local and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# WordPress maintenance marker
+/.maintenance
