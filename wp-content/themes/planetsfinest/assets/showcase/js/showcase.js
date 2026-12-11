@@ -305,17 +305,24 @@
 		});
 	}
 
+	// Bail cleanly if the showcase DOM is not present (e.g., Coming Soon mode)
+	if (!theater && !document.getElementById('xp-hero')) {
+		return;
+	}
+
 	// Global scroll progress bar
-	gsap.to(progressBar, {
-		scaleX: 1,
-		ease: 'none',
-		scrollTrigger: {
-			trigger: document.body,
-			start: 'top top',
-			end: 'bottom bottom',
-			scrub: 0.15
-		}
-	});
+	if (progressBar) {
+		gsap.to(progressBar, {
+			scaleX: 1,
+			ease: 'none',
+			scrollTrigger: {
+				trigger: document.body,
+				start: 'top top',
+				end: 'bottom bottom',
+				scrub: 0.15
+			}
+		});
+	}
 
 	/* ======================================================================
 	   HERO ANIMATIONS (entrance + scroll-scrubbed 3D spatial depth fly-through)
